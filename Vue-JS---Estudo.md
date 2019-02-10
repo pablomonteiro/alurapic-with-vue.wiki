@@ -144,8 +144,7 @@ Por convenção, todo componente deve ser colocado na pasta 'components', dentro
 
 - ### Importação do Componente
 Um componente é importado utilizando os seguintes comandos:
-
-- - ### import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'
+``` import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'```
 
 Para configurar o componente para ser usado no HTML é necessário usar o seguinte comando dentro do exporter;
 
