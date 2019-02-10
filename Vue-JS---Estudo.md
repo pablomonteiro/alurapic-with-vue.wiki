@@ -153,18 +153,18 @@ Para configurar o componente para ser usado no HTML é necessário usar o seguin
 		'componenteXYZ' : ComponenteXYZ
 	}
 
--- ### Passagem de parâmetro
+- - ### Passagem de parâmetro
 Para passar um parâmetro para um componente, é necessário configurar no 'export' do componente a propriedade 'props', que recebe um array de String. Esses valores são os atributos que o componente aceita e podem ser usados na interpolação do HTML. Segue abaixo exemplo de declaração de parâmetros:
---- ### props: ['atributo_1', 'atributo_2']
+- - - ### props: ['atributo_1', 'atributo_2']
 
 
--- ### Slot - Passagem de conteúdo
+- - ### Slot - Passagem de conteúdo
 Quando o componente é incluído no HTML, o que está dentro da marcação some porque o framework sibstitui a tag pelo que está descrito no componente;
 Para passar conteúdo que está dentro da tag para o componente, deve-se usar uma tag específica chamada 'slot' no componente;
 Essa tag indica que o conteúdo que está entre as demarcações da tag do componente deverá ser enviada e incluída no mesmo;
 
 
--- ### Named Slot
+- - ### Named Slot
 Usado para enviar mais de um slot para o componente;
 No componente é colocado um 'name' para o slot e, na marcação é indicado em qual slot aquele conteúdo deverá ser incluído;
 EX: 
@@ -223,8 +223,11 @@ Usa-se o '#' para evitar que o browser realize uma requisição servidor. Com es
 
 -- ### Criação das rotas
 É importante separar a criação das rotas em um arquivo separado;
+
 No arquivo de rotas, será necessário importar os arquivos que farão parte das rotas a serem executadas;
+
 No main.js é necessário importar o arquivo de rotas gerado, criar uma instância do VueRouter com esse import e adicioná-lo à instância do Vue, na propriedade router'.
+
 Para evitar que a URl tenha o caracter '#', basta configurar a instância do VueRouter com a propriedade 'mode: history';
 
 -- ### Diretiva router-view
@@ -241,11 +244,15 @@ EX: methods: {...}
 
 - ### Comunicação elementos pai e filho
 
--- #### Eventos customizados no componente
+- ### Eventos customizados no componente
 É possível receber uma ação do componente pai e passar essa ação para o filho;
+
 Como exemplo, podemos colocar que o filho é um botão genérico que receberá uma ação vinda do pai;
+
 No filho, é possível configurar a propriedade 'method' com uma função que será chamada pelo click do botão;
+
 Nessa função, é necessário utilizar o '$emit' do componente(acessado através do 'this') para disponibilizar um parâmetro para ser usado no elemento pai que receberá a função a ser chamada;
+
 EX: @click="disparaAcao()" --> ação no filho (botão)
 	this.$emit('botaoAtivado'); --> parâmetro disponível no filho, dentro do método 'disparaAcao'
 	@botaoAtivado="remove(foto)" --> parâmetro chamado no pai ao invocar o componente do filho, passando a função que 									 deverá ser executada;
