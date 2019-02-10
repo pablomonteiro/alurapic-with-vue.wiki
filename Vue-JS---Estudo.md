@@ -13,6 +13,21 @@ Baseado em dois grandes frameworks (Angular e React);
 
 Utiliza Babel e WebPack para realizar transpilação do código para ES5 com o objetivo de garantir a compatibilidade com navegadores mais antigos;
 
+- ### Criando, configurando e executando
+
+Para criar o projeto, foi utilizado o vue-cli, que auxilia a criação de projeto com base em alguns templates pré-existentes. Para esse projeto, foi utilizado o webpack-simple.
+```./vue init webpack-simple diretorio_do_projeto```
+**PS**: Como não foi exportado o vue-cli para ser acessado em qualquer lugar, esse comando só funcionará na pasta no qual foi instalado: ```/usr/local/Cellar/node/11.8.0/lib/node_modules/vue-cli/bin```  
+
+Antes de rodar o projeto, é preciso baixar todas as dependências existentes no package.json. Para isso usa-se o seguinte comando: 
+```
+npm install
+```
+
+Após isso, pode-se iniciar o projeto executando o seguinte comando na pasta do projeto:
+```
+npm run dev
+```
 
 - ### Utilização do Single File Template (SFT)
 
