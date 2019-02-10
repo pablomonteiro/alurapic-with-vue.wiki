@@ -144,14 +144,16 @@ Por convenção, todo componente deve ser colocado na pasta 'components', dentro
 
 - ### Importação do Componente
 Um componente é importado utilizando os seguintes comandos:
-``` import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'```
+``` 
+import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'
+```
 
 Para configurar o componente para ser usado no HTML é necessário usar o seguinte comando dentro do exporter;
-
-- - ### components: {
+```
+components: {
 		'componenteXYZ' : ComponenteXYZ
 	}
-
+```
 - - ### Passagem de parâmetro
 Para passar um parâmetro para um componente, é necessário configurar no 'export' do componente a propriedade 'props', que recebe um array de String. Esses valores são os atributos que o componente aceita e podem ser usados na interpolação do HTML. Segue abaixo exemplo de declaração de parâmetros:
 - - - ### props: ['atributo_1', 'atributo_2']
