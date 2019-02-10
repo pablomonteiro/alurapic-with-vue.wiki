@@ -41,10 +41,12 @@ Pode ser compreendido como um módulo que encasula componentes;
 Para reutilizá-lo será necessário usar a instrução "export default" no arquivo. Após isso, basta importá-lo em outros módulos;
 
 Arquivo dividido em três grandes blocos:
- -- template (apresentação);
- --- PS: uma das exigências do template é que ele só aceita uma única tag dentro dele, ou seja, caso queira colocar várias coisas dentro do template, essas marcações devem está encapsuladas dentro de uma tag-container (div, por exemplo);
- -- script (comportamento e dados)
- -- style (estilo da apresentação)
+ - template (apresentação);
+```
+PS: uma das exigências do template é que ele só aceita uma única tag dentro dele, ou seja, caso queira colocar várias coisas dentro do template, essas marcações devem está encapsuladas dentro de uma tag-container (div, por exemplo);
+```
+ - script (comportamento e dados)
+ - style (estilo da apresentação)
 
 
 - ### Global View Object
@@ -64,29 +66,34 @@ Dois parâmetros importantes:
 - ### Interpolação e data binding
 
 Através da sintaxe especial {{}} podemos criar lacunas no nosso template para serem preenchidas durante a execução do código. Essas informação serão preenchidas através da função 'data', no script do nosso Single File Template;
+
 Dentro dessas lacunas vão variáveis que são mapeadas e alteradas com base no retorno da função 'data';
 Esse conjunto de informação é chamado de 'interpolação';
+
 O objetivo da interpolação é criar um relacionamento direto entre o dado origem e o resultado final;
 Essa associação é chamada de 'data binding';
+
 PS1: Uma das regras da interpolação é: os dados SEMPRE fluem da origem para o template, nunca o contrário;
 Esse relacionamento cria um vínculo conhecido 'Live Reloading'. Isso significa que qualquer alteração realizada no data resultará numa alteração da view sem precisar dar refresh no navegador;
-PS2: O Live Reloading só funcionará se o servidor que hospeda a aplicação suportar isso;
 
+PS2: O Live Reloading só funcionará se o servidor que hospeda a aplicação suportar isso;
 
 - ### Diretiva v-bind (dataBinding [data -> view])
 
 Dentro de atributos não pode fazer interpolação. Para resolver esse cenário, deve-se usar a diretiva 'v-bind';
- -- EX: v-bind:src= foto.url
+ - EX: v-bind:src= foto.url
 Essa diretiva é responsável por fazer essa conversão para o navegador;
-Outra forma usar essa diretiva é usando apenas o : antes do atributo;
- -- EX: :src= foto.url
 
+Outra forma usar essa diretiva é usando apenas o : antes do atributo;
+ - EX: :src= foto.url
 
 - ### Diretiva v-for
 
 Diretiva usada para realizar iteração em arrays e listas;
--- EX: <li v:for= "foto of fotos"><img :src=foto.url :alt=foto.descricao <li>
+
+- EX: <li v:for= "foto of fotos"><img :src=foto.url :alt=foto.descricao <li>
 No exemplo acima, pra cada foto que o array fotos tiver, uma nova tag li será criada;
+
 PS: O v-for pode ser usado tanto com 'of' quanto com 'in';
 
 
@@ -98,26 +105,34 @@ Esse componente não é importado junto com o Vue.
 PS: o '--save' serve para registrar essa dependencia como dependencia do projeto no arquivo package.json;
 
 -- #### Registro na aplicação
-Necessário importar a dependência
+Necessário importar a dependência:
+```
 	import VueResource from 'vue-resource';
+```
 O comando acima indica que está sendo instanciada uma variável chamada 'VueResource' que está contida no arquivo 'vue-resource';
+
 Além disso, será necessário dizer para o objeto global Vue que ele deve usar esse objeto VueResource;
+
 Para isso, usa-se o seguinte trecho de código: Vue.use(VueResource)
 
 
 - ### Lifecyle Hooks
 
 Representa o ciclo de vida dos componentes;
+
 Para ter acesso à esses ciclos, existem funções que podem ser chamadas para executar algo em determinada situação.
-EX: created, beforeCreate, mounted, updated, etc
+- EX: created, beforeCreate, mounted, updated, etc
 PS: Mais funções podem ser vistas no site https://vuejs.org/v2/api/#Options-Lifecycle-Hooks.
 
 
 - ### Vue-Resource: $http	
 
 Essa variável permite acessar métodos do protocolo HTTP para realizar chamadas ao servidores.
+
 As chamadas aos GET retornam processas(promises) no qual é possível acessar as informações através do método 'then';
+
 Nesse método é possível extrair os dados retornados usando o método 'json';
+
 O método JSON retorna outra 'promise' no qual é possível extrair os dados usando novamente a função 'then';
 
 
@@ -125,11 +140,14 @@ O método JSON retorna outra 'promise' no qual é possível extrair os dados usa
 
 Por convenção, todo componente deve ser colocado na pasta 'components', dentro da pasta 'src';
 
--- ### Importação do Componente
+- ### Importação do Componente
 Um componente é importado utilizando os seguintes comandos:
---- ### import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'
+
+- - ### import ComponenteXYZ from './caminho_ate_a_pasta_do_componente/Componente.vue'
+
 Para configurar o componente para ser usado no HTML é necessário usar o seguinte comando dentro do exporter;
---- ### components: {
+
+- - ### components: {
 		'componenteXYZ' : ComponenteXYZ
 	}
 
