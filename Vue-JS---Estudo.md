@@ -179,14 +179,18 @@ Para mander o escopo dos estilos somente para o componente é necessário adicio
 - ### Diretiva v-on (dataBinding [view -> data])
 
 Diretiva do VueJS que possibilita combinar com ações das marcações para realizar algo.
-EX: <input type="search" v-on:input="filtro = $event.target.value" >
+
+EX: ```<input type="search" v-on:input="filtro = $event.target.value" >```
+
 Outra forma usar essa diretiva é usando apenas o '@' antes do atributo;
-EX: <input type="search" @input="filtro = $event.target.value" >
+
+EX: ```<input type="search" @input="filtro = $event.target.value" >```
+
 Nesse exemplo, toda vez que o evento 'input' for realizado, o Vue irá pegar o conteúdo do elemento no qual o evento está sendo realizado e colocará o valor dele na variável 'filtro'. Essa variável está declarada na função 'data'.
--- ### Explicando expressão '$event.target.value'
---- ### $event: objeto especial do VueJS que nos permite acessar eventos do objeto em questão;
---- ### $event.target: através dessa instrução, conseguimos ter acesso ao objeto em si e às variáveis e atributos nele existente;
---- ### $event.target.value: temos acesso ao valor contido nesse objeto naquele exat momento.
+- ### Explicando expressão '$event.target.value'
+- - ### $event: objeto especial do VueJS que nos permite acessar eventos do objeto em questão;
+- - ### $event.target: através dessa instrução, conseguimos ter acesso ao objeto em si e às variáveis e atributos nele existente;
+- - ### $event.target.value: temos acesso ao valor contido nesse objeto naquele exat momento.
 
 Essa diretiva também é responsável por realizar o data-binding entre a view e os dados. Com isso, é possível atualizar os dados com base em informações orinundas do usuario(tela).
 
