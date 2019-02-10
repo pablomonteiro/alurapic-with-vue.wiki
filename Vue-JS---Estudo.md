@@ -99,12 +99,14 @@ PS: O v-for pode ser usado tanto com 'of' quanto com 'in';
 
 - ### Vue-Resource
 
+Componente Vue que tem como objetivo prover serviço de requisição HTTP. 
+
 Esse componente não é importado junto com o Vue. 
 
--- #### Instalação: npm install vue-resource@1.0.3 --save
+- ### Instalação: npm install vue-resource@1.0.3 --save
 PS: o '--save' serve para registrar essa dependencia como dependencia do projeto no arquivo package.json;
 
--- #### Registro na aplicação
+- ### Registro na aplicação
 Necessário importar a dependência:
 ```
 	import VueResource from 'vue-resource';
