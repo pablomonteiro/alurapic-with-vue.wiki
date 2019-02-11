@@ -250,12 +250,11 @@ Essa diretiva é responsável por indicar em que lugar o template da rota seleci
 - ### Diretiva router-link
 Essa diretiva é responsável por realizar a navegeção entre as aplicações sem precisar recarregar a página, premissa do SPA.
 
-
 - ### Methods Properties
 Nessa propriedade é possível criar métodos de ação e utilizá-la nos componentes criados e elementos nativos de uma página HTML.
 EX: ```methods: {...}```
 
-- ### Comunicação elementos pai e filho
+## Comunicação elementos pai e filho
 
 - ### Eventos customizados no componente
 É possível receber uma ação do componente pai e passar essa ação para o filho;
