@@ -154,28 +154,33 @@ components: {
 		'componenteXYZ' : ComponenteXYZ
 	}
 ```
-- - ### Passagem de parâmetro
+- ### Passagem de parâmetro
 Para passar um parâmetro para um componente, é necessário configurar no 'export' do componente a propriedade 'props', que recebe um array de String. Esses valores são os atributos que o componente aceita e podem ser usados na interpolação do HTML. Segue abaixo exemplo de declaração de parâmetros:
-- - - ### props: ['atributo_1', 'atributo_2']
+``` ### props: ['atributo_1', 'atributo_2'] ```
 
 
-- - ### Slot - Passagem de conteúdo
+- ### Slot - Passagem de conteúdo
 Quando o componente é incluído no HTML, o que está dentro da marcação some porque o framework sibstitui a tag pelo que está descrito no componente;
+
 Para passar conteúdo que está dentro da tag para o componente, deve-se usar uma tag específica chamada 'slot' no componente;
+
 Essa tag indica que o conteúdo que está entre as demarcações da tag do componente deverá ser enviada e incluída no mesmo;
 
 
-- - ### Named Slot
+- ### Named Slot
 Usado para enviar mais de um slot para o componente;
 No componente é colocado um 'name' para o slot e, na marcação é indicado em qual slot aquele conteúdo deverá ser incluído;
 EX: 
+```
 	<slot name="cabecalho"></slot> --componente
 	<div slot="cabecalho"></div>   --marcação onde o componente é usado
+```
 Caso não seja nomeado, a informação será adicionada ao slot padrão, se houver;
 
 
--- ### Escopo do style
+- ### Escopo do style
 Por padrão, ao colocar um estilo aos componentes, todas as tags e marcações da aplicação que se encaixarem no contexto serão atingidas;
+
 Para mander o escopo dos estilos somente para o componente é necessário adicionar a propriedade 'scoped' dentro da tag style. Com isso, apenas esse componente será afetado.
 
 
@@ -201,14 +206,22 @@ Essa diretiva também é responsável por realizar o data-binding entre a view e
 - ### Computed Property
 
 O VueJS disponibiliza uma propriedade para se computar/processar algo em tempo de execução. Essa propriedade é o 'computed';
-EX: components: {...}, computed: {...}
+EX: 
+```
+    components: {...}, 
+    computed: {...}
+```
 Nela é possível declarar funções que podem ser acessadas como atributos normais.
-EX: <li v-for="foto of fotosComFiltro"> --na view
-	computed: { fotosComFiltro() {...} } --no export
+EX: 
+```
+   <li v-for="foto of fotosComFiltro"> --na view
+   computed: { fotosComFiltro() {...} } --no export
+```
 
 Assim como nas demais propriedades do export, dentro do computed é possível usar o 'this' para acessar os dados retornados pelo data(). Essa mágica é disponibilizada pelo VueJS para facilitar a vida do desenvolvedor.
 
 - ### Diretiva v-show
+
 Permite exibir ou não uma marcação com base no boolean passado como parâmetro;
 PS: NÃO é possível usar essa diretiva na tag 'slot';
 
@@ -217,12 +230,12 @@ PS: NÃO é possível usar essa diretiva na tag 'slot';
 
 Esse componente não é importado junto com o Vue. 
 
--- Instalação: npm install vue-router@2.1.1 --save
+-- Instalação: ```npm install vue-router@2.1.1 --save```
 PS: o '--save' serve para registrar essa dependencia como dependencia do projeto no arquivo package.json;
 
 Usa-se o '#' para evitar que o browser realize uma requisição servidor. Com esse caracter, o browser não interpreta a URL como uma requisição válida.
 
--- ### Criação das rotas
+- ### Criação das rotas
 É importante separar a criação das rotas em um arquivo separado;
 
 No arquivo de rotas, será necessário importar os arquivos que farão parte das rotas a serem executadas;
@@ -231,17 +244,16 @@ No main.js é necessário importar o arquivo de rotas gerado, criar uma instânc
 
 Para evitar que a URl tenha o caracter '#', basta configurar a instância do VueRouter com a propriedade 'mode: history';
 
--- ### Diretiva router-view
+- ### Diretiva router-view
 Essa diretiva é responsável por indicar em que lugar o template da rota selecionada irá ser carregado.
 
--- ### Diretiva router-link
+- ### Diretiva router-link
 Essa diretiva é responsável por realizar a navegeção entre as aplicações sem precisar recarregar a página, premissa do SPA.
 
 
 - ### Methods Properties
 Nessa propriedade é possível criar métodos de ação e utilizá-la nos componentes criados e elementos nativos de uma página HTML.
-EX: methods: {...}
-
+EX: ```methods: {...}```
 
 - ### Comunicação elementos pai e filho
 
@@ -254,15 +266,22 @@ No filho, é possível configurar a propriedade 'method' com uma função que se
 
 Nessa função, é necessário utilizar o '$emit' do componente(acessado através do 'this') para disponibilizar um parâmetro para ser usado no elemento pai que receberá a função a ser chamada;
 
-EX: @click="disparaAcao()" --> ação no filho (botão)
-	this.$emit('botaoAtivado'); --> parâmetro disponível no filho, dentro do método 'disparaAcao'
-	@botaoAtivado="remove(foto)" --> parâmetro chamado no pai ao invocar o componente do filho, passando a função que 									 deverá ser executada;
+EX: 
+```@click="disparaAcao()"``` --> ação no filho (botão)
+```this.$emit('botaoAtivado');``` --> parâmetro disponível no filho, dentro do método 'disparaAcao'
+```@botaoAtivado="remove(foto)"``` --> parâmetro chamado no pai ao invocar o componente do filho, passando a função que deverá ser executada;
+
 PS: Caso deseje que a filho retorne algo para o pai, pode-se fazer isso passando um segundo parâmetro junto ao 'this.$emit'. Para recuperar essa informação no pai, basta colocar um padrâmetro para receber esse dado;
-Ex: this.$emit('botaoAtivado', 'dado para retorno') --> componente filho
-	@botaoAtivado="remove($event, foto) --> recendo o dado no pai ($event é o responsável por receber o parâmetro de 											retorno). PS: verificar o porquê do retorno vir na primeira posição;
-	remove($event, foto) {...} --> função a ser chamada no componente, existente no elemento pai;
+
+Ex: 
+```this.$emit('botaoAtivado', 'dado para retorno')``` --> componente filho
+
+```@botaoAtivado="remove($event, foto)``` --> recendo o dado no pai ($event é o responsável por receber o parâmetro de retorno). 
+PS: verificar o porquê do retorno vir na primeira posição;
+```remove($event, foto) {...}``` --> função a ser chamada no componente, existente no elemento pai;
 
 -- ### Envio de parâmetros 
+
 Prestar atenção na passagem de parâmetro para o componente, pois o Vue envia os dados por padrão como String;
 Para passar tipos específico deve-se fazer o data-binding da informação. Com isso, o Vue irá interpretar os valores passados e transcrever a informação para o componente;
 
@@ -270,9 +289,12 @@ Para passar tipos específico deve-se fazer o data-binding da informação. Com 
 - ### Validação
 
 É possível fazer validações nas propriedades dos componentes através de configurações passadas pelo na própria propriedade;
-EX: props: {
+EX:
+``` 
+props: {
        tipo: {
            type: String, 
            required: true
        }
    }
+```
